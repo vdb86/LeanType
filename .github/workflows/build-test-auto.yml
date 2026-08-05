@@ -10,7 +10,8 @@ on:
 #      - 'app/**'
   pull_request:
     paths:
-      - 'app/src/main/java**'
+      - 'app/src/main/**'
+      - 'app/src/test/**'
   workflow_dispatch:
 
 jobs:
@@ -32,8 +33,8 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew compileOfflineRunTestsKotlin
+      - name: Run unit tests
+        run: ./gradlew testOfflineRunTestsUnitTest
 
       - name: Archive reports for failed job
         uses: actions/upload-artifact@v4
